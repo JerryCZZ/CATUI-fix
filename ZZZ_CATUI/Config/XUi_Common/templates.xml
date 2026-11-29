@@ -1,4 +1,14 @@
 ﻿<CATUI>
     <!-- // 美化 字体高清 -->
     <setattribute xpath="/templates//textfield" name="crispness">OnDesktop</setattribute>
+    <setattribute xpath="/templates/simplebutton" name="border_fillcenter">false</setattribute>
+    <setattribute xpath="/templates/simplebutton/rect/sprite[@name='border']" name="fillcenter">${border_fillcenter}</setattribute>
+    <setattribute xpath="/templates/simplebutton/rect/sprite[@name='border']" name="foregroundlayer">${foregroundlayer}</setattribute>
+    <conditional>
+        <if cond="catui_theme()">
+        <setattribute xpath="/templates/headerbg" name="backcolor">0,0,0,255</setattribute>
+        <setattribute xpath="/templates/headerbg" name="globalopacitymod">1</setattribute>
+        <setattribute xpath="/templates/headerbg/boxbg" name="backsprite">menu_empty</setattribute>
+        </if>
+    </conditional>
 </CATUI>

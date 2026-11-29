@@ -123,4 +123,13 @@
 			<style_entry name="catui_font_number" value="#@modfolder(CATUI):UIAtlases/Fonts/catui_fonts.unity3d?catui_font_number" />
 		</style>
 	</append>
+	<conditional>
+		<if cond="catui_theme()">
+		<setattribute xpath="/styles/style[@name='paging.window']/style_entry[@name='hover_color']" name="value">[hoverColor]</setattribute>
+		<setattribute xpath="/styles/style[@name='vehicleStack']/style_entry[@name='background_color']" name="value">30,30,30,255</setattribute>
+		<setattribute xpath="/styles/style[@name='vehicleStack']/style_entry[@name='highlight_color']" name="value">55,55,55,255</setattribute>
+		<setattribute xpath="/styles/style[@name='itemPartStack']/style_entry[@name='background_color']" name="value">30,30,30,255</setattribute>
+		<setattribute xpath="/styles/style[@name='itemPartStack']/style_entry[@name='highlight_color']" name="value">55,55,55,255</setattribute>
+		</if>
+	</conditional>
 </CATUI>
