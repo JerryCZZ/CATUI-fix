@@ -113,7 +113,7 @@ public static class CatuiQuantityInputShield
     public static void UpdateShortcutCaptureState()
     {
         if (!suppressShortcutClick) return;
-        if (Input.GetMouseButton(1))
+        if (CatuiBindings.QuantityTriggerHeld())
         {
             releaseFrame = -1;
             return;
@@ -128,11 +128,7 @@ public static class CatuiQuantityInputShield
 
     public static bool IsQuantityShortcutDown()
     {
-        return CatuiQuantityProbe.Enabled &&
-               (Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt)) &&
-               !Input.GetKey(KeyCode.LeftShift) && !Input.GetKey(KeyCode.RightShift) &&
-               !Input.GetKey(KeyCode.LeftControl) && !Input.GetKey(KeyCode.RightControl) &&
-               Input.GetMouseButtonDown(1);
+        return CatuiQuantityProbe.Enabled && CatuiBindings.QuantityShortcutDown();
     }
 
     public static void Install(Harmony harmony)

@@ -63,47 +63,51 @@ public class XUiC_ItemStackPatch
             CatuiQuantityProbe.OnItemPress(__instance, _sender, _mouseButton);
         CatuiQuantityProbe.OnItemStackInitialized(__instance);
         __instance.OnPress += (XUiController _sender, int _mouseButton) =>
-		{
-
-			if (!InputUtils.AltKeyPressed)
-				return;
-
-
-			bool allowClicklock = false;
-			if (_sender.CustomAttributes.ContainsKey(ALLOW_CLICKLOCK_ATTR))
-			{
-				allowClicklock = StringParsers.ParseBool(_sender.CustomAttributes[ALLOW_CLICKLOCK_ATTR].ToString());
-			}
-			if (!allowClicklock)
-				return;
-
-			var backpackWindow = __instance.xui.GetChildByType<XUiC_BackpackWindow>();
-			var lootWindow = __instance.xui.GetChildByType<XUiC_LootWindow>();
-			var vehicleContainer = __instance.xui.GetChildByType<XUiC_BagContainer>();
-
-			__instance.UserLockedSlot = !__instance.UserLockedSlot;
-			__instance.RefreshBindings();
-
-
-			if (_sender.Parent.ToString() == "XUiC_Backpack") {
-				backpackWindow.UpdateLockedSlots(backpackWindow.standardControls);
-			}
-
-			else if (_sender.Parent.ToString() == "XUiC_LootContainer" && lootWindow.IsOpen)
-			{
-				lootWindow.UpdateLockedSlots(lootWindow.standardControls);
-			}
-
-			else if (_sender.Parent.ToString() == "XUiController" && vehicleContainer.IsOpen)
-			{
-				vehicleContainer.UpdateLockedSlots(vehicleContainer.standardControls);
-			}
-
-
-			__instance.xui.PlayMenuClickSound();
-		};
+            ToggleUserLock(__instance, _sender, 0);
+        __instance.OnRightPress += (XUiController _sender, int _mouseButton) =>
+            ToggleUserLock(__instance, _sender, 1);
     }
 
+
+    private static void ToggleUserLock(XUiC_ItemStack __instance, XUiController _sender, int button)
+    {
+		if (!CatuiBindings.LockSlotPressed(button))
+			return;
+
+
+		bool allowClicklock = false;
+		if (_sender.CustomAttributes.ContainsKey(ALLOW_CLICKLOCK_ATTR))
+		{
+			allowClicklock = StringParsers.ParseBool(_sender.CustomAttributes[ALLOW_CLICKLOCK_ATTR].ToString());
+		}
+		if (!allowClicklock)
+			return;
+
+		var backpackWindow = __instance.xui.GetChildByType<XUiC_BackpackWindow>();
+		var lootWindow = __instance.xui.GetChildByType<XUiC_LootWindow>();
+		var vehicleContainer = __instance.xui.GetChildByType<XUiC_BagContainer>();
+
+		__instance.UserLockedSlot = !__instance.UserLockedSlot;
+		__instance.RefreshBindings();
+
+
+		if (_sender.Parent.ToString() == "XUiC_Backpack") {
+			backpackWindow.UpdateLockedSlots(backpackWindow.standardControls);
+		}
+
+		else if (_sender.Parent.ToString() == "XUiC_LootContainer" && lootWindow.IsOpen)
+		{
+			lootWindow.UpdateLockedSlots(lootWindow.standardControls);
+		}
+
+		else if (_sender.Parent.ToString() == "XUiController" && vehicleContainer.IsOpen)
+		{
+			vehicleContainer.UpdateLockedSlots(vehicleContainer.standardControls);
+		}
+
+
+		__instance.xui.PlayMenuClickSound();
+    }
 
     [HarmonyPostfix]
     [HarmonyPatch(typeof(XUiController), "OnClose")]

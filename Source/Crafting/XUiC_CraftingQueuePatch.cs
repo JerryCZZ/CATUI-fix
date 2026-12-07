@@ -19,7 +19,7 @@ public class XUiC_CraftingQueuePatch
         }
 
 
-        if (InputUtils.ShiftKeyPressed)
+        if (CatuiBindings.PriorityQueueHeld())
         {
             AddToStartOfQueue(__instance, ref _recipe, ref _count, ref craftTime, ref isCrafting, ref _oneItemCraftingTime, ref __result);
             return false;
@@ -76,7 +76,7 @@ public class XUiC_CraftingQueuePatch
     public static bool AddItemToRepairPrefix(XUiC_CraftingQueue __instance, ref float _repairTimeLeft, ref ItemValue _itemToRepair, ref int _amountToRepair, ref bool __result, ref XUiController[] ___queueItems)
     {
 
-        if (!InputUtils.ShiftKeyPressed)
+        if (!CatuiBindings.PriorityQueueHeld())
         {
             return true;
         }

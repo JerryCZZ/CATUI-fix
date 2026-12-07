@@ -1,0 +1,17 @@
+<MoreBackpackSlots>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_grid_width">587</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_grid_height">100000</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_view_height">340</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_max_slots">300</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_max_cell">45</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/defaultscrollbar" name="pos">587,0</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/defaultscrollbar" name="thumb_color_hover">[hoverColor]</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/defaultscrollbar" name="thumb_color_active">160,160,160,230</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/defaultscrollbar" name="thumb_color_inactive">88,88,88,200</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/defaultscrollbar" name="border_color_active">0,0,0,0</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/defaultscrollbar" name="border_color_inactive">0,0,0,0</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/defaultscrollbar" name="background_color_active">0,0,0,171</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/defaultscrollbar" name="background_color_inactive">0,0,0,171</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBagStorage']/rect[@name='content']/scrollview/grid[@name='queue']" name="rows">32</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBagStorage']/rect[@name='content']/scrollview/grid[@name='queue']" name="cols">10</setattribute>
+</MoreBackpackSlots>

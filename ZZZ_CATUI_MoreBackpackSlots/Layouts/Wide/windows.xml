@@ -1,0 +1,59 @@
+<MoreBackpackSlots>
+	<setattribute xpath="/windows/window[@name='itemInfoPanel']" name="panel">Right</setattribute>
+	<setattribute xpath="/windows/window[@name='emptyInfoPanel']" name="panel">Right</setattribute>
+	<setattribute xpath="/windows/window[@name='craftingInfoPanel']" name="panel">Right</setattribute>
+	<setattribute xpath="/windows/window[@name='buffInfoPanel']" name="panel">Right</setattribute>
+	<setattribute xpath="/windows/window[@name='ActiveBuffsWindow']" name="height">410</setattribute>
+	<setattribute xpath="/windows/window[@name='ActiveBuffsWindow']/rect[@name='content']/grid[@name='buffs']" name="rows">7</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']" name="height">863</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']" name="height">820</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_grid_width">603</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_grid_height">820</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_max_slots">300</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_force_auto">true</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_fit_mode">max</setattribute>
+	<setattribute xpath="/windows/window[@name='windowToolsForge']" name="width">456</setattribute>
+	<setattribute xpath="/windows/window[@name='windowToolsCampfire']" name="width">456</setattribute>
+	<setattribute xpath="/windows/window[@name='windowFuel']" name="width">456</setattribute>
+	<setattribute xpath="/windows/window[@name='windowFuel']" name="height">125</setattribute>
+	<setattribute xpath="/windows/window[@name='windowFuel']/rect/label[@style='header.timer']" name="pos">448,-23</setattribute>
+	<setattribute xpath="/windows/window[@name='windowFuel']/rect[@name='buttonContent']" name="pos">231,-46</setattribute>
+	<setattribute xpath="/windows/window[@name='windowFuel']/rect[@name='buttonContent']" name="width">231</setattribute>
+	<setattribute xpath="/windows/window[@name='windowFuel']/rect[@name='buttonContent']" name="height">79</setattribute>
+	<setattribute xpath="/windows/window[@name='windowFuel']/rect[@name='buttonContent']/rect" name="pos">3,-22</setattribute>
+	<setattribute xpath="/windows/window[@name='windowForgeInput']" name="width">456</setattribute>
+	<setattribute xpath="/windows/window[@name='windowForgeInput']" name="height">127</setattribute>
+	<setattribute xpath="/windows/window[@name='windowForgeInput']/sprite[@name='backgroundMain']" name="height">81</setattribute>
+	<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content']" name="height">81</setattribute>
+	<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content']/grid" name="rows">1</setattribute>
+	<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content']/grid" name="cols">2</setattribute>
+	<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content2']" name="pos">156,-49</setattribute>
+	<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content2']" name="width">294</setattribute>
+	<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content2']" name="height">75</setattribute>
+	<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content2']/grid" name="rows">3</setattribute>
+	<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content2']/grid" name="cols">2</setattribute>
+	<setattribute xpath="/windows/window[@name='windowOutput']" name="width">456</setattribute>
+	<setattribute xpath="/windows/window[@name='windowOutput']" name="height">124</setattribute>
+	<setattribute xpath="/windows/window[@name='windowOutput']/rect[@name='content']" name="height">78</setattribute>
+	<setattribute xpath="/windows/window[@name='windowOutput']/rect[@name='content']/sprite[@name='backgroundMain']" name="height">81</setattribute>
+	<setattribute xpath="/windows/window[@name='windowOutput']/rect[@name='content']/grid[@name='inventory']" name="rows">1</setattribute>
+	<setattribute xpath="/windows/window[@name='windowOutput']/rect[@name='content']/grid[@name='inventory']" name="cols">6</setattribute>
+	<setattribute xpath="/windows/window[@name='windowOutput']/rect/rect/button[@name='btnMoveAll']" name="pos">431, -22</setattribute>
+	<insertBefore xpath="/windows/window[@name='windowToolsForge']/rect[1]">
+		<sprite name="mbsBodyBackground" depth="0" pos="0,-46" width="456" height="75" sprite="menu_empty" type="sliced" fillcenter="true" color="0,0,0,150" globalopacitymod="0" />
+	</insertBefore>
+	<insertBefore xpath="/windows/window[@name='windowToolsCampfire']/rect[1]">
+		<sprite name="mbsBodyBackground" depth="0" pos="0,-46" width="456" height="75" sprite="menu_empty" type="sliced" fillcenter="true" color="0,0,0,150" globalopacitymod="0" />
+	</insertBefore>
+	<insertBefore xpath="/windows/window[@name='windowFuel']/rect[1]">
+		<sprite name="mbsBodyBackground" depth="0" pos="0,-46" width="456" height="79" sprite="menu_empty" type="sliced" fillcenter="true" color="0,0,0,150" globalopacitymod="0" />
+	</insertBefore>
+	<insertBefore xpath="/windows/window[@name='windowForgeInput']/rect[1]">
+		<sprite name="mbsBodyBackground" depth="0" pos="0,-46" width="456" height="81" sprite="menu_empty" type="sliced" fillcenter="true" color="0,0,0,150" globalopacitymod="0" />
+	</insertBefore>
+	<insertBefore xpath="/windows/window[@name='windowOutput']/rect[1]">
+		<sprite name="mbsBodyBackground" depth="0" pos="0,-46" width="456" height="78" sprite="menu_empty" type="sliced" fillcenter="true" color="0,0,0,150" globalopacitymod="0" />
+	</insertBefore>
+	<setattribute xpath="/windows/window[@name='windowBagStorage']/rect[@name='content']/scrollview/grid[@name='queue']" name="rows">32</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBagStorage']/rect[@name='content']/scrollview/grid[@name='queue']" name="cols">10</setattribute>
+</MoreBackpackSlots>

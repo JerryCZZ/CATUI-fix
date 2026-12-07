@@ -19,12 +19,17 @@
             <Image value="true" path="@modfolder(CATUI)://Misc/img/BooksOn.png" />
           </Preview>
         </Switch>
-        <Selector name="CATUI_InventoryCellSize" displayKey="CATUI_InventoryCellSize" type="string" defaultValue="AUTO">
-          <List allowedValues="AUTO,56,67" />
+        <Selector name="CATUI_InventoryCellSize" displayKey="CATUI_InventoryCellSize" type="string" defaultValue="VANILLA">
+          <List allowedValues="VANILLA,AUTO,FIT,LARGE,WIDTHWISE,67,56" />
           <LocalizationPrefix prefix="CATUI_InventoryCellSizeMode_" />
           <Description key="CATUI_InventoryCellSizeDesc" />
           <RestartScope scope="Restart" />
         </Selector>
+        <Slider name="CATUI_AdaptiveMinCell" displayKey="CATUI_AdaptiveMinCell" type="int" defaultValue="50">
+          <Incremental increment="1" minValue="30" maxValue="67" />
+          <Description key="CATUI_AdaptiveMinCellDesc" />
+          <RestartScope scope="Restart" />
+        </Slider>
         <Switch name="CATUI_VanillaQualityColors" displayKey="CATUI_VanillaQualityColors" type="bool" defaultValue="false">
           <Description key="CATUI_VanillaQualityColorsDesc" />
         </Switch>
@@ -212,6 +217,30 @@
         <Switch name="CATUI_UI_TraderSelling" displayKey="CATUI_UI_TraderSelling" type="bool" defaultValue="true">
           <Description key="CATUI_UI_TraderSellingDesc" />
         </Switch>
+      </Category>
+    </Tab>
+    <Tab name="Bindings" displayKey="CATUI_BindingsTab">
+      <Category name="QuantityTransfer" displayKey="CATUI_BindingsQuantityCategory">
+        <Binding name="CATUI_BindQuantityKey" displayKey="CATUI_BindQuantityKey">
+          <Description key="CATUI_BindQuantityKeyDesc" />
+        </Binding>
+        <Binding name="CATUI_BindQuantityMouse" displayKey="CATUI_BindQuantityMouse">
+          <Description key="CATUI_BindQuantityMouseDesc" />
+        </Binding>
+      </Category>
+      <Category name="SmartShortcuts" displayKey="CATUI_BindingsSmartCategory">
+        <Binding name="CATUI_BindPriorityQueue" displayKey="CATUI_BindPriorityQueue">
+          <Description key="CATUI_BindPriorityQueueDesc" />
+        </Binding>
+        <Binding name="CATUI_BindLockKey" displayKey="CATUI_BindLockKey">
+          <Description key="CATUI_BindLockKeyDesc" />
+        </Binding>
+        <Binding name="CATUI_BindLockMouse" displayKey="CATUI_BindLockMouse">
+          <Description key="CATUI_BindLockMouseDesc" />
+        </Binding>
+        <Binding name="CATUI_BindDroneInventory" displayKey="CATUI_BindDroneInventory">
+          <Description key="CATUI_BindDroneInventoryDesc" />
+        </Binding>
       </Category>
     </Tab>
   </Global>

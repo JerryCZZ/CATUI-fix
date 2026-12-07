@@ -1,0 +1,7 @@
+<MoreBackpackSlots>
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/property[@name='MaxBagSize']/@value">300</set>
+	<insertAfter xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/passive_effect[@name='BagSize'][@operation='base_set']">
+		<passive_effect name="BagSize" operation="base_add" value="@mbsExtraBagSlots" />
+		<passive_effect name="CarryCapacity" operation="base_add" value="@mbsExtraCarrySlots" />
+	</insertAfter>
+</MoreBackpackSlots>

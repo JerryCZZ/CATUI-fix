@@ -53,7 +53,7 @@ public static class CatuiUiStyle
 
     private static string ReadFromGearsSave(string name)
     {
-        string path = GameIO.GetUserGameDataDir() + "/Gears/ModSettings.xml";
+        string path = CatuiSettings.GearsSavedSettingsFilePath;
         if (!File.Exists(path))
             return null;
         try
@@ -106,13 +106,18 @@ public static class CatuiUiStyleConditionPatch
 
     private static bool Prefix(string _name, object _args)
     {
-        if (_args == null || !string.Equals(_name, "catui_theme", StringComparison.OrdinalIgnoreCase))
+        if (_args == null)
+            return true;
+        bool theme = string.Equals(_name, "catui_theme", StringComparison.OrdinalIgnoreCase);
+        bool large = string.Equals(_name, "catui_large_backpack", StringComparison.OrdinalIgnoreCase);
+        bool widthwise = string.Equals(_name, "catui_widthwise", StringComparison.OrdinalIgnoreCase);
+        if (!theme && !large && !widthwise)
             return true;
         if (resultProperty == null)
             resultProperty = AccessTools.Property(_args.GetType(), "Result");
         if (resultProperty == null)
             return true;
-        resultProperty.SetValue(_args, CatuiUiStyle.ThemeEnabled);
+        resultProperty.SetValue(_args, theme ? CatuiUiStyle.ThemeEnabled : widthwise ? CatuiInventoryCellSizePatch.WidthwiseLayoutActive : CatuiInventoryCellSizePatch.LargeLayoutActive);
         return false;
     }
 }

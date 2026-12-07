@@ -1,4 +1,6 @@
+using System;
 using System.IO;
+using System.Reflection;
 using System.Xml.Linq;
 using UnityEngine;
 
@@ -40,9 +42,31 @@ public static class CatuiSettings
     }
 
 
+    private static string gearsSavedPath;
+
     public static string GearsSavedSettingsFilePath
     {
-        get { return GameIO.GetUserGameDataDir() + "/Gears/ModSettings.xml"; }
+        get
+        {
+            if (gearsSavedPath != null)
+                return gearsSavedPath;
+            try
+            {
+                Type io = Type.GetType("Gears.Util.GearsIO, Gears", false);
+                MethodInfo method = io == null ? null : io.GetMethod("GetSavedModSettingsPath", BindingFlags.Public | BindingFlags.Static, null, Type.EmptyTypes, null);
+                string path = method == null ? null : method.Invoke(null, null) as string;
+                if (!string.IsNullOrEmpty(path))
+                {
+                    gearsSavedPath = path;
+                    return gearsSavedPath;
+                }
+            }
+            catch (Exception)
+            {
+            }
+            gearsSavedPath = GameIO.GetNormalizedPath(Path.Combine(GameIO.GetDeviceLocalUserGameDataDir(), "Gears", "ModSettings.xml"));
+            return gearsSavedPath;
+        }
     }
 
 

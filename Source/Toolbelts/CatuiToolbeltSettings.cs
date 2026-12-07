@@ -131,7 +131,7 @@ public static class CatuiToolbeltSettings
 
     private static XElement FindGearsSavedMod()
     {
-        string path = GameIO.GetUserGameDataDir() + "/Gears/ModSettings.xml";
+        string path = CatuiSettings.GearsSavedSettingsFilePath;
         if (!File.Exists(path)) return null;
         XElement root = XDocument.Load(path).Root;
         if (root == null) return null;

@@ -47,7 +47,7 @@ public static class CatuiHealthBarSettings
         try
         {
             XElement fallback = LoadXml(CatuiSettings.SettingsFilePath);
-            XElement gears = IsGearsInstalled() ? FindGearsMod(LoadXml(GameIO.GetUserGameDataDir() + "/Gears/ModSettings.xml")) : null;
+            XElement gears = IsGearsInstalled() ? FindGearsMod(LoadXml(CatuiSettings.GearsSavedSettingsFilePath)) : null;
             for (int i = 0; i < Types.Length; i++)
             {
                 string prefix = "CATUI_" + Labels[i] + "Zombie";

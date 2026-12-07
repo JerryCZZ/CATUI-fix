@@ -9,4 +9,22 @@
 		<window name="HUDCenterBottomStat" anchor="CenterBottom" />
 		<window name="HUDCenterCenterStat" anchor="CenterCenter" />
 	</append>
+	<conditional>
+		<if cond="catui_large_backpack()">
+			<setattribute xpath="/xui" name="stackpanel_scale">0.89</setattribute>
+			<remove xpath="/xui/window_group[starts-with(@name,'workstation_')]/window[@name='craftingInfoPanel']" />
+			<insertAfter xpath="/xui/window_group[starts-with(@name,'workstation_')]/window[@name='windowOutput']">
+				<window name="craftingInfoPanel" />
+			</insertAfter>
+			<remove xpath="/xui/window_group[@name='character']/window[@name='buffInfoPanel']" />
+			<insertAfter xpath="/xui/window_group[@name='character']/window[@name='ActiveBuffsWindow']">
+				<window name="buffInfoPanel" />
+			</insertAfter>
+		</if>
+	</conditional>
+	<conditional>
+		<if cond="catui_widthwise()">
+			<setattribute xpath="/xui" name="stackpanel_scale">0.84</setattribute>
+		</if>
+	</conditional>
 </CATUI>

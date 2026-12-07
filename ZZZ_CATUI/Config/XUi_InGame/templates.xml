@@ -760,6 +760,22 @@
 <setattribute xpath="/templates/dewcollector_stack/rect/sprite[@name='highlightOverlay']" name="color">0,0,0,204</setattribute>
 <setattribute xpath="/templates/dewcollector_stack/rect/sprite[@name='highlightOverlay']" name="globalopacity">false</setattribute>
 <setattribute xpath="/templates/dewcollector_stack/rect/sprite[@name='backgroundMain']" name="color">60,60,60,255</setattribute>
+<setattribute xpath="/templates/ingredient_header//sprite[@color='[darkGrey]']" name="color">30,30,30,255</setattribute>
+<setattribute xpath="/templates/ingredient_row//sprite[@color='[lightGrey]']" name="color">45,45,45,255</setattribute>
+<setattribute xpath="/templates/unlocked_by_header//sprite[@color='[darkGrey]']" name="color">30,30,30,255</setattribute>
+<setattribute xpath="/templates/unlocked_by_row//sprite[@color='[lightGrey]']" name="color">45,45,45,255</setattribute>
+<setattribute xpath="/templates/quest_turnin_entry//sprite[@name='background'][@color='[darkGrey]']" name="color">30,30,30,255</setattribute>
+<setattribute xpath="/templates/map_popup_sub_line//sprite[@color='[darkGrey]']" name="color">30,30,30,255</setattribute>
+<setattribute xpath="/templates/*[self::sign_editor_header or self::sign_editor_header_bake]//sprite[@name='background'][@color='[darkGrey]']" name="color">30,30,30,255</setattribute>
+<setattribute xpath="/templates/*[self::sign_layer_type or self::sign_warp_type]//sprite[@name='labelArea'][@color='[darkGrey]']" name="color">30,30,30,255</setattribute>
+<setattribute xpath="/templates/*[self::material_stack or self::sign_stack or self::sign_layer or self::sign_layer_type or self::sign_warp_type or self::shape_stack or self::challenge_entry or self::weather_challenge_entry or self::weather_challenge_entry2]//sprite[@name='highlightOverlay'][@color='[mediumGrey]' or @color='[darkGrey]']" name="color">45,45,45,255</setattribute>
+<setattribute xpath="/templates/*[starts-with(local-name(),'twitch_vote_entry')]//sprite[@color='[darkGrey]']" name="color">30,30,30,255</setattribute>
+<setattribute xpath="/templates/*[starts-with(local-name(),'twitch_vote_entry')]//sprite[@color='[darkestGrey]']" name="color">18,18,18,255</setattribute>
+<setattribute xpath="/templates/*[starts-with(local-name(),'twitch_')]//rect[@row_color='[darkGrey]']" name="row_color">30,30,30,255</setattribute>
+<setattribute xpath="/templates/*[starts-with(local-name(),'twitch_')]//rect[@hover_color='[mediumGrey]']" name="hover_color">45,45,45,255</setattribute>
+<setattribute xpath="/templates/players_header//rect[@color='[darkGrey]']" name="color">30,30,30,255</setattribute>
+<setattribute xpath="/templates/players_entry//rect[@color='[darkGrey]']" name="color">30,30,30,255</setattribute>
+<setattribute xpath="/templates/players_entry//rect[@alternating_color='[darkestGrey]']" name="alternating_color">18,18,18,255</setattribute>
 </if>
 </conditional>
 </CATUI>

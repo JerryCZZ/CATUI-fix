@@ -40,7 +40,7 @@ public static class CatuiDamageNumbers
         try
         {
             XElement fallback = ReadXml(CatuiSettings.SettingsFilePath);
-            XElement save = ReadXml(Path.Combine(GameIO.GetUserGameDataDir(), "Gears", "ModSettings.xml"));
+            XElement save = ReadXml(CatuiSettings.GearsSavedSettingsFilePath);
             XElement gears = save == null ? null : save.Elements("Mod").FirstOrDefault(e =>
                 string.Equals((string)e.Attribute("name"), "CATUI", StringComparison.OrdinalIgnoreCase));
             Enabled = IsOn(Get(gears, fallback, "CATUI_DMGNumberColors", "false"));

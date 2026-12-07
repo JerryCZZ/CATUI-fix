@@ -1,23 +1,15 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
 [HarmonyPatch]
 public static class CatuiActiveToolbeltSlotPatch
 {
-    private static readonly BindingFlags Flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-    private static readonly string[] SelectedIndexMembers =
-    {
-        "holdingItemIdx", "HoldingItemIdx", "holdingItemIndex", "HoldingItemIndex",
-        "selectedSlot", "SelectedSlot"
-    };
-
     private static readonly HashSet<XUiC_ItemStack> RegisteredSlots = new HashSet<XUiC_ItemStack>();
     private static readonly List<XUiC_ItemStack> WorkList = new List<XUiC_ItemStack>();
     private static CatuiActiveToolbeltSlotWatcher watcher;
-    private static object trackedInventory;
+    private static Inventory trackedInventory;
     private static int lastSelectedIndex = -1;
 
     [HarmonyPrefix]
@@ -31,7 +23,7 @@ public static class CatuiActiveToolbeltSlotPatch
         {
             if (IsToolbeltSlot(__instance))
             {
-                object inventory = GetInventory(__instance);
+                Inventory inventory = GetInventory(__instance);
                 int selectedIndex;
                 if (inventory != null && TryGetSelectedIndex(inventory, out selectedIndex))
                     active = __instance.SlotNumber == selectedIndex;
@@ -61,11 +53,10 @@ public static class CatuiActiveToolbeltSlotPatch
     }
 
     [HarmonyPostfix]
-    [HarmonyPatch(typeof(XUiController), "OnOpen")]
-    public static void RegisterOpenedSlot(XUiController __instance)
+    [HarmonyPatch(typeof(XUiC_ItemStack), "OnOpen")]
+    public static void RegisterOpenedSlot(XUiC_ItemStack __instance)
     {
-        XUiC_ItemStack slot = __instance as XUiC_ItemStack;
-        if (slot != null && IsToolbeltSlot(slot)) RegisteredSlots.Add(slot);
+        if (IsToolbeltSlot(__instance)) RegisteredSlots.Add(__instance);
     }
 
     [HarmonyPostfix]
@@ -88,7 +79,7 @@ public static class CatuiActiveToolbeltSlotPatch
         WorkList.Clear();
         WorkList.AddRange(RegisteredSlots);
 
-        object inventory = null;
+        Inventory inventory = null;
         foreach (XUiC_ItemStack slot in WorkList)
         {
             if (slot == null || !IsToolbeltSlot(slot)) continue;
@@ -129,49 +120,23 @@ public static class CatuiActiveToolbeltSlotPatch
             && string.Equals(Convert.ToString(value), "true", StringComparison.OrdinalIgnoreCase);
     }
 
-    private static object GetInventory(XUiC_ItemStack slot)
+    private static Inventory GetInventory(XUiC_ItemStack slot)
     {
-        object player = slot.xui.playerUI.entityPlayer;
-        return GetMember(player, "inventory") ?? GetMember(player, "Inventory");
+        if (slot == null || slot.xui == null || slot.xui.playerUI == null)
+            return null;
+        EntityPlayerLocal player = slot.xui.playerUI.entityPlayer;
+        return player == null ? null : player.inventory;
     }
 
-    private static bool TryGetSelectedIndex(object inventory, out int index)
+    private static bool TryGetSelectedIndex(Inventory inventory, out int index)
     {
-        foreach (string name in SelectedIndexMembers)
+        if (inventory == null)
         {
-            object value = GetMember(inventory, name);
-            if (value == null) continue;
-            try
-            {
-                index = Convert.ToInt32(value);
-                return true;
-            }
-            catch (Exception) { }
+            index = -1;
+            return false;
         }
-        foreach (string name in new[] { "GetHoldingItemIdx", "GetHoldingItemIndex" })
-        {
-            MethodInfo method = inventory.GetType().GetMethod(name, Flags, null, Type.EmptyTypes, null);
-            if (method == null) continue;
-            try
-            {
-                index = Convert.ToInt32(method.Invoke(inventory, null));
-                return true;
-            }
-            catch (Exception) { }
-        }
-        index = -1;
-        return false;
-    }
-
-    private static object GetMember(object target, string name)
-    {
-        if (target == null) return null;
-        Type type = target.GetType();
-        FieldInfo field = type.GetField(name, Flags);
-        if (field != null) return field.GetValue(target);
-        PropertyInfo property = type.GetProperty(name, Flags);
-        if (property != null && property.GetIndexParameters().Length == 0) return property.GetValue(target, null);
-        return null;
+        index = inventory.holdingItemIdx;
+        return true;
     }
 }
 

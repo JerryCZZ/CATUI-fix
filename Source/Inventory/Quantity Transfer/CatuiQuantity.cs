@@ -30,7 +30,7 @@ public static class CatuiQuantityProbe
 
     private static string FindSaved()
     {
-        string path = Path.Combine(GameIO.GetUserGameDataDir(), "Gears", "ModSettings.xml");
+        string path = CatuiSettings.GearsSavedSettingsFilePath;
         if (!File.Exists(path)) return null;
         XDocument doc = XDocument.Load(path);
         var mod = doc.Descendants("Mod").FirstOrDefault(x =>

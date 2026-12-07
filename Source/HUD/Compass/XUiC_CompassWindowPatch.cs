@@ -255,11 +255,11 @@ public class XUiC_CompassWindowPatch
 
 
 	[HarmonyPostfix]
-	[HarmonyPatch(typeof(XUiController), "Update")]
+	[HarmonyPatch(typeof(XUiC_CompassWindow), "Update")]
 	[PublicizedFrom(EAccessModifier.Private)]
-	private static void UpdatePostfix(XUiController __instance)
+	private static void UpdatePostfix(XUiC_CompassWindow __instance)
 	{
-		if (__instance as XUiC_CompassWindow == null)
+		if (__instance == null || GameManager.Instance == null)
 		{
 			return;
 		}

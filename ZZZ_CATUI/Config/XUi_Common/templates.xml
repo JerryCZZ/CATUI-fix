@@ -9,6 +9,16 @@
         <setattribute xpath="/templates/headerbg" name="backcolor">0,0,0,255</setattribute>
         <setattribute xpath="/templates/headerbg" name="globalopacitymod">1</setattribute>
         <setattribute xpath="/templates/headerbg/boxbg" name="backsprite">menu_empty</setattribute>
+        <setattribute xpath="/templates/tooltip/window/rect/sprite[@name='sprBackgroundBorder']" name="color">60,60,60,255</setattribute>
+        <setattribute xpath="/templates/tooltip/window/rect/sprite[@name='sprBackground']" name="color">20,20,20,245</setattribute>
+        <setattribute xpath="/templates/dropdown_entry//sprite[@name='background'][@color='[darkGrey]']" name="color">30,30,30,255</setattribute>
+        <setattribute xpath="/templates/dropdownbox//sprite[@name='backgroundMain'][@color='[darkGrey]']" name="color">18,18,18,255</setattribute>
+        <setattribute xpath="/templates/dropdownbox//sprite[@name='thumb'][@color='[lightGrey]']" name="color">60,60,60,255</setattribute>
+        <setattribute xpath="/templates/confirmation_prompt//sprite[@name='backgroundMain'][@color='[mediumGrey]']" name="color">25,25,25,230</setattribute>
+        <setattribute xpath="/templates/togglebutton" name="button_color">[mediumGrey]</setattribute>
+        <setattribute xpath="/templates/togglebutton" name="tickbox_color">[darkGrey]</setattribute>
+        <setattribute xpath="/templates/togglebutton/rect/button[@name='clickable']" name="defaultcolor">${button_color}</setattribute>
+        <setattribute xpath="/templates/togglebutton/rect/sprite[@name='tickbox']" name="color">${tickbox_color}</setattribute>
         </if>
     </conditional>
 </CATUI>

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ModSettings version="2">
+  <Global>
+    <Tab name="MoreBackpackSlots" displayKey="MBS_Tab">
+      <Category name="MoreBackpackSlots" displayKey="MBS_Category">
+        <Slider name="MBS_ExtraSlots" displayKey="MBS_ExtraSlots" type="int" defaultValue="100">
+          <Incremental increment="1" minValue="1" maxValue="204" />
+          <Description key="MBS_ExtraSlotsDesc" />
+          <RestartScope scope="Restart" />
+        </Slider>
+        <Switch name="MBS_ExtraSlotsUnencumbered" displayKey="MBS_ExtraSlotsUnencumbered" type="bool" defaultValue="true">
+          <Description key="MBS_ExtraSlotsUnencumberedDesc" />
+          <RestartScope scope="Restart" />
+        </Switch>
+        <Switch name="MBS_UseVanillaLayout" displayKey="MBS_UseVanillaLayout" type="bool" defaultValue="false">
+          <Description key="MBS_UseVanillaLayoutDesc" />
+          <RestartScope scope="Restart" />
+        </Switch>
+      </Category>
+    </Tab>
+  </Global>
+</ModSettings>

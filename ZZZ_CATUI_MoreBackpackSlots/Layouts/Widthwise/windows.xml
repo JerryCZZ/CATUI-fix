@@ -1,0 +1,5 @@
+<MoreBackpackSlots>
+	<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_max_slots">300</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBagStorage']/rect[@name='content']/scrollview/grid[@name='queue']" name="rows">32</setattribute>
+	<setattribute xpath="/windows/window[@name='windowBagStorage']/rect[@name='content']/scrollview/grid[@name='queue']" name="cols">10</setattribute>
+</MoreBackpackSlots>

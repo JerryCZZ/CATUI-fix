@@ -12,11 +12,12 @@ public class XUiUpdaterPatch
     public static void UpdatePostfix()
     {
 
-        if (InputUtils.AltKeyPressed && Input.GetKeyDown(KeyCode.B))
+        if (CatuiBindings.DroneShortcutDown())
         {
 
-            EntityPlayerLocal localPlayer = GameManager.Instance.World.GetPrimaryPlayer() as EntityPlayerLocal;
-            if (localPlayer == null)
+            World world = GameManager.Instance == null ? null : GameManager.Instance.World;
+            EntityPlayerLocal localPlayer = world == null ? null : world.GetPrimaryPlayer() as EntityPlayerLocal;
+            if (localPlayer == null || localPlayer.playerUI == null)
                 return;
 
 
@@ -34,8 +35,9 @@ public class XUiUpdaterPatch
         if (Input.GetKeyDown(KeyCode.Mouse3))
         {
 
-            EntityPlayerLocal localPlayer = GameManager.Instance.World.GetPrimaryPlayer() as EntityPlayerLocal;
-            if (localPlayer == null)
+            World world = GameManager.Instance == null ? null : GameManager.Instance.World;
+            EntityPlayerLocal localPlayer = world == null ? null : world.GetPrimaryPlayer() as EntityPlayerLocal;
+            if (localPlayer == null || localPlayer.playerUI == null)
                 return;
 
 
@@ -54,7 +56,8 @@ public class XUiUpdaterPatch
             }
 
 
-            if (containerControls != null && containerControls?.MoveAllowed != null && (lootWindow.IsOpen || vehicleContainer.IsOpen))
+            bool containerOpen = (lootWindow != null && lootWindow.IsOpen) || (vehicleContainer != null && vehicleContainer.IsOpen);
+            if (containerControls != null && containerControls.MoveAllowed != null && containerOpen)
             {
 
 

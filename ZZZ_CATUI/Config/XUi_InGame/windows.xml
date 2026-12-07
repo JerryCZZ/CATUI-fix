@@ -1449,6 +1449,13 @@
 	<sprite depth="3" name="catuiQualityAccent" sprite="menu_empty" color="{durabilitycolor}" width="603" height="3" pos="0,-40" globalopacity="false" visible="{hasdurability}" />
 </append>
 <setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@name='searchControls']/sprite" name="color">25,25,25,230</setattribute>
+<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{iscomparing}']/sprite" name="color">25,25,25,230</setattribute>
+<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='searchControls']/sprite" name="color">25,25,25,230</setattribute>
+<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/grid[@name='itemActions']/rect[@name='actions']/sprite[@color='[mediumGrey]']" name="color">25,25,25,230</setattribute>
+<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='stat']/grid/rect/sprite[@depth='8']" name="sprite">menu_empty2px</setattribute>
+<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='stat']/grid/rect/sprite[@depth='8']" name="color">0,0,0,120</setattribute>
+<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='stat']/grid/rect/sprite[@depth='1'][@color='[darkestGrey]']" name="color">18,18,18,220</setattribute>
+<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='stat']/grid/rect/sprite[@depth='1'][@color='[darkGrey]']" name="color">30,30,30,220</setattribute>
 <setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@name='description']/rect[@visible='{showstats}']/rect/sprite[@depth='8']" name="sprite">menu_empty2px</setattribute>
 <setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@name='description']/rect[@visible='{showstats}']/rect/sprite[@depth='8']" name="color">0,0,0,120</setattribute>
 <setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@name='description']/rect[@visible='{showstats}']/rect/sprite[@depth='1'][@pos]" name="color">18,18,18,220</setattribute>
@@ -1540,6 +1547,128 @@
 <setattribute xpath="/windows/window[@name='windowDewCollector']/rect[@name='header']/sprite[@name='sprBackground']" name="sprite">menu_empty</setattribute>
 <setattribute xpath="/windows/window[@name='windowDewCollector']/rect[@name='header']/sprite[@name='sprBackground']" name="color">[black]</setattribute>
 <setattribute xpath="/windows/window[@name='windowDewCollector']/rect[@name='header']/sprite[@name='sprBackground']" name="globalopacitymod">1</setattribute>
+<setattribute xpath="/windows/window[@name='windowCombine']//sprite[@color='[darkGrey]']" name="color">30,30,30,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowCombine']//sprite[@color='[mediumGrey]' or @color='[lightGrey]']" name="color">45,45,45,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowCombine']//sprite[@color='[darkestGrey]']" name="color">[black]</setattribute>
+<setattribute xpath="//window[@name='focusedBlockHealth']/sprite[@name='background']" name="color">0,0,0,230</setattribute>
+<setattribute xpath="//window[@name='focusedBlockHealth']/sprite[@name='background']" name="height">14</setattribute>
+<setattribute xpath="//window[@name='focusedBlockHealth']/sprite[@name='background']" name="pos">-98,1</setattribute>
+<setattribute xpath="//window[@name='focusedBlockHealth']/sprite[@name='background']" name="width">196</setattribute>
+<setattribute xpath="//window[@name='focusedBlockHealth']/sprite[@name='bar']" name="color">[CATUI_green]</setattribute>
+<setattribute xpath="//window[@name='focusedBlockHealth']/sprite[@name='border'][@pivot='left']" name="color">0,0,0,180</setattribute>
+<setattribute xpath="//window[@name='focusedBlockHealth']/label[@name='lblText']" name="effect">outline</setattribute>
+<setattribute xpath="//window[@name='focusedBlockHealth']/label[@name='lblText']" name="effect_color">0,0,0,200</setattribute>
+<setattribute xpath="/windows/window[@name='windowChallengeEntryDescription']//sprite[@name='BarContent'][@color='0,128,128,255']" name="color">67,207,124,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowCombine']//label[@color='{itemstackcolor1}' or @color='{itemstackcolor2}']" name="color">[white]</setattribute>
+<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showtraderoptions}']/sprite[@color='[mediumGrey]']" name="color">25,25,25,230</setattribute>
+<setattribute xpath="/windows/window[@name='windowBackpack']//sprite[@name='searchFieldBackground']" name="color">18,18,18,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowTrader']/rect[@name='content']/rect[@name='categorySelector']/sprite[@color='[mediumGrey]' or @color='[darkGrey]']" name="color">25,25,25,230</setattribute>
+<setattribute xpath="/windows/window[@name='windowTrader']/rect[@name='content']/rect[@name='searchControls']/sprite[@color='[mediumGrey]' or @color='[darkGrey]']" name="color">25,25,25,230</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestSharedList']/rect[@name='content']/rect[@name='searchControls']/sprite[@color='[mediumGrey]' or @color='[darkGrey]']" name="color">25,25,25,230</setattribute>
+<setattribute xpath="/windows/window[@name='windowLooting']//defaultscrollbar" name="thumb_color_active">160,160,160,230</setattribute>
+<setattribute xpath="/windows/window[@name='windowLooting']//defaultscrollbar" name="thumb_color_inactive">[transparent]</setattribute>
+<setattribute xpath="/windows/window[@name='windowLooting']//defaultscrollbar" name="border_color_active">0,0,0,0</setattribute>
+<setattribute xpath="/windows/window[@name='windowLooting']//defaultscrollbar" name="border_color_inactive">[transparent]</setattribute>
+<setattribute xpath="/windows/window[@name='windowLooting']//defaultscrollbar" name="background_color_active">0,0,0,171</setattribute>
+<setattribute xpath="/windows/window[@name='windowLooting']//defaultscrollbar" name="background_color_inactive">[transparent]</setattribute>
+<setattribute xpath="/windows/window[@name='CharacterFrameWindow' or @name='windowVehicle']//button[@name='clickable'][@sprite='menu_empty'][@disabledcolor='[darkGrey]' or @disabledcolor='[mediumGrey]']" name="disabledcolor">25,25,25,255</setattribute>
+<setattribute xpath="/windows/window[not(@name='ingameMenu')]//boxbg[not(@backcolor)][ancestor::*[position()&gt;1][boxbg]]" name="backcolor">18,18,18,220</setattribute>
+<setattribute xpath="/windows/window[not(@name='ingameMenu')]//boxbg[not(@backcolor)]" name="backcolor">25,25,25,230</setattribute>
+<setattribute xpath="/windows/window[not(@name='ingameMenu')]//simplebutton[not(@defaultcolor)]" name="defaultcolor">45,45,45,255</setattribute>
+<setattribute xpath="/windows/window[not(@name='ingameMenu')]//simplebutton[not(@selectedcolor)]" name="selectedcolor">45,45,45,255</setattribute>
+<setattribute xpath="/windows/window[not(@name='ingameMenu')]//togglebutton[not(@button_color)]" name="button_color">45,45,45,255</setattribute>
+<setattribute xpath="/windows/window[not(@name='ingameMenu')]//togglebutton[not(@tickbox_color)]" name="tickbox_color">30,30,30,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowBagStorage']//defaultscrollbar" name="thumb_color_active">160,160,160,230</setattribute>
+<setattribute xpath="/windows/window[@name='windowBagStorage']//defaultscrollbar" name="thumb_color_inactive">[transparent]</setattribute>
+<setattribute xpath="/windows/window[@name='windowBagStorage']//defaultscrollbar" name="border_color_active">0,0,0,0</setattribute>
+<setattribute xpath="/windows/window[@name='windowBagStorage']//defaultscrollbar" name="border_color_inactive">[transparent]</setattribute>
+<setattribute xpath="/windows/window[@name='windowBagStorage']//defaultscrollbar" name="background_color_active">0,0,0,171</setattribute>
+<setattribute xpath="/windows/window[@name='windowBagStorage']//defaultscrollbar" name="background_color_inactive">[transparent]</setattribute>
+<setattribute xpath="/windows/window[@name='windowLooting' or @name='craftingInfoPanel' or @name='itemInfoPanel' or @name='windowBackpack' or @name='windowBagStorage' or @name='windowQuestSharedList' or @name='windowTip' or @name='windowQuestOffer' or @name='windowQuestTurnInDescription' or @name='windowQuestTurnInRewards' or @name='windowTrader' or @name='serviceInfoPanel' or @name='windowPowerSourceStats' or @name='windowPowerTriggerOptions' or @name='windowPowerSourceSlots' or @name='windowPowerTrapSlots' or @name='windowPowerRangedTrapOptions' or @name='windowKeypadEdit' or @name='windowSignEditMultiline' or @name='windowSignEditSeparateLines' or @name='mapAreaSetWaypoint' or @name='mapTrackingPopup' or @name='windowTwitch' or @name='windowTwitchInfoList' or @name='windowTwitchInfoDescription' or @name='windowTwitchInfoHowTo' or @name='windowSignGallery' or @name='windowSignInfo' or @name='windowSignInstance' or @name='windowSignEditor' or @name='windowMaterials' or @name='windowMaterialInfo' or @name='windowCreative2' or @name='windowShapeBlocks' or @name='windowShapeInfo' or @name='windowShapeMaterial' or @name='spawnMenu' or @name='gameEventMenu' or @name='poiTeleportMenu' or @name='exportPrefab' or @name='triggerProperties' or @name='prefabPropertiesEditor' or @name='startPointEditor' or @name='prefabeditorhelp' or @name='CharacterFrameWindow' or @name='windowVehicle' or @name='windowVehicleStats' or @name='windowAssembleDrone']//button[@name='clickable'][@sprite='menu_empty'][@defaultcolor='[mediumGrey]']" name="defaultcolor">45,45,45,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowLooting' or @name='craftingInfoPanel' or @name='itemInfoPanel' or @name='windowBackpack' or @name='windowBagStorage' or @name='windowQuestSharedList' or @name='windowTip' or @name='windowQuestOffer' or @name='windowQuestTurnInDescription' or @name='windowQuestTurnInRewards' or @name='windowTrader' or @name='serviceInfoPanel' or @name='windowPowerSourceStats' or @name='windowPowerTriggerOptions' or @name='windowPowerSourceSlots' or @name='windowPowerTrapSlots' or @name='windowPowerRangedTrapOptions' or @name='windowKeypadEdit' or @name='windowSignEditMultiline' or @name='windowSignEditSeparateLines' or @name='mapAreaSetWaypoint' or @name='mapTrackingPopup' or @name='windowTwitch' or @name='windowTwitchInfoList' or @name='windowTwitchInfoDescription' or @name='windowTwitchInfoHowTo' or @name='windowSignGallery' or @name='windowSignInfo' or @name='windowSignInstance' or @name='windowSignEditor' or @name='windowMaterials' or @name='windowMaterialInfo' or @name='windowCreative2' or @name='windowShapeBlocks' or @name='windowShapeInfo' or @name='windowShapeMaterial' or @name='spawnMenu' or @name='gameEventMenu' or @name='poiTeleportMenu' or @name='exportPrefab' or @name='triggerProperties' or @name='prefabPropertiesEditor' or @name='startPointEditor' or @name='prefabeditorhelp' or @name='CharacterFrameWindow' or @name='windowVehicle' or @name='windowVehicleStats' or @name='windowAssembleDrone']//rect[starts-with(@name,'btn')]/sprite[@name='background'][@color='[darkGrey]']" name="color">30,30,30,255</setattribute>
+<setattribute xpath="/windows/window[@name='players']//simplebutton[@defaultcolor='[darkGrey]']" name="defaultcolor">30,30,30,255</setattribute>
+<setattribute xpath="/windows/window[@name='players']//simplebutton[@selectedcolor='[mediumGrey]']" name="selectedcolor">45,45,45,255</setattribute>
+<setattribute xpath="/windows/window[@name='prefabPropertiesEditor']//simplebutton[@defaultcolor='[darkGrey]']" name="defaultcolor">30,30,30,255</setattribute>
+<setattribute xpath="/windows/window[@name='prefabPropertiesEditor']//simplebutton[@selectedcolor='[mediumGrey]']" name="selectedcolor">45,45,45,255</setattribute>
+<setattribute xpath="/windows/window[@name='prefabeditorhelp']//simplebutton[@defaultcolor='[darkGrey]']" name="defaultcolor">30,30,30,255</setattribute>
+<setattribute xpath="/windows/window[@name='prefabeditorhelp']//simplebutton[@selectedcolor='[mediumGrey]']" name="selectedcolor">45,45,45,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowTwitch' or @name='ingameDebugMenu']//boxbg[@backcolor='[mediumGrey]']" name="backcolor">45,45,45,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowTwitch' or @name='ingameDebugMenu']//boxbg[@backcolor='[darkestGrey]']" name="backcolor">18,18,18,255</setattribute>
+<setattribute xpath="/windows/window[starts-with(@name,'windowTwitch')]//*[@backgroundcolor='[darkGrey]']" name="backgroundcolor">30,30,30,255</setattribute>
+<setattribute xpath="/windows/window[starts-with(@name,'windowTwitch')]//*[@backgroundcolor='[darkestGrey]']" name="backgroundcolor">18,18,18,255</setattribute>
+<setattribute xpath="/windows/window[starts-with(@name,'windowTwitch')]//*[@altbackgroundcolor='[darkGrey]']" name="altbackgroundcolor">30,30,30,255</setattribute>
+<setattribute xpath="/windows/window[starts-with(@name,'windowTwitch')]//*[@altbackgroundcolor='[darkestGrey]']" name="altbackgroundcolor">18,18,18,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowQuestTurnInDescription' or @name='windowQuestTurnInRewards']/rect/sprite[not(@name)][@color='[lightGrey]' or @color='[darkGrey]']" name="color">25,25,25,230</setattribute>
+<setattribute xpath="/windows/window[@name='windowLooting' or @name='craftingInfoPanel' or @name='itemInfoPanel' or @name='windowBackpack' or @name='windowBagStorage' or @name='windowQuestSharedList' or @name='windowTip' or @name='windowQuestOffer' or @name='windowQuestTurnInDescription' or @name='windowQuestTurnInRewards' or @name='windowTrader' or @name='serviceInfoPanel' or @name='windowPowerSourceStats' or @name='windowPowerTriggerOptions' or @name='windowPowerSourceSlots' or @name='windowPowerTrapSlots' or @name='windowPowerRangedTrapOptions' or @name='windowKeypadEdit' or @name='windowSignEditMultiline' or @name='windowSignEditSeparateLines' or @name='mapAreaSetWaypoint' or @name='mapTrackingPopup' or @name='windowTwitch' or @name='windowTwitchInfoList' or @name='windowTwitchInfoDescription' or @name='windowTwitchInfoHowTo' or @name='windowSignGallery' or @name='windowSignInfo' or @name='windowSignInstance' or @name='windowSignEditor' or @name='windowMaterials' or @name='windowMaterialInfo' or @name='windowCreative2' or @name='windowShapeBlocks' or @name='windowShapeInfo' or @name='windowShapeMaterial' or @name='spawnMenu' or @name='gameEventMenu' or @name='poiTeleportMenu' or @name='exportPrefab' or @name='triggerProperties' or @name='prefabPropertiesEditor' or @name='startPointEditor' or @name='prefabeditorhelp']//sprite[@color='[darkestGrey]'][not(starts-with(@sprite,'ui_game_symbol')) and not(contains(@name,'icon')) and not(contains(@name,'Icon'))]" name="color">18,18,18,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowLooting' or @name='craftingInfoPanel' or @name='itemInfoPanel' or @name='windowBackpack' or @name='windowBagStorage' or @name='windowQuestSharedList' or @name='windowTip' or @name='windowQuestOffer' or @name='windowQuestTurnInDescription' or @name='windowQuestTurnInRewards' or @name='windowTrader' or @name='serviceInfoPanel' or @name='windowPowerSourceStats' or @name='windowPowerTriggerOptions' or @name='windowPowerSourceSlots' or @name='windowPowerTrapSlots' or @name='windowPowerRangedTrapOptions' or @name='windowKeypadEdit' or @name='windowSignEditMultiline' or @name='windowSignEditSeparateLines' or @name='mapAreaSetWaypoint' or @name='mapTrackingPopup' or @name='windowTwitch' or @name='windowTwitchInfoList' or @name='windowTwitchInfoDescription' or @name='windowTwitchInfoHowTo' or @name='windowSignGallery' or @name='windowSignInfo' or @name='windowSignInstance' or @name='windowSignEditor' or @name='windowMaterials' or @name='windowMaterialInfo' or @name='windowCreative2' or @name='windowShapeBlocks' or @name='windowShapeInfo' or @name='windowShapeMaterial' or @name='spawnMenu' or @name='gameEventMenu' or @name='poiTeleportMenu' or @name='exportPrefab' or @name='triggerProperties' or @name='prefabPropertiesEditor' or @name='startPointEditor' or @name='prefabeditorhelp']//sprite[@color='[darkGrey]'][not(starts-with(@sprite,'ui_game_symbol')) and not(contains(@name,'icon')) and not(contains(@name,'Icon'))]" name="color">30,30,30,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowLooting' or @name='craftingInfoPanel' or @name='itemInfoPanel' or @name='windowBackpack' or @name='windowBagStorage' or @name='windowQuestSharedList' or @name='windowTip' or @name='windowQuestOffer' or @name='windowQuestTurnInDescription' or @name='windowQuestTurnInRewards' or @name='windowTrader' or @name='serviceInfoPanel' or @name='windowPowerSourceStats' or @name='windowPowerTriggerOptions' or @name='windowPowerSourceSlots' or @name='windowPowerTrapSlots' or @name='windowPowerRangedTrapOptions' or @name='windowKeypadEdit' or @name='windowSignEditMultiline' or @name='windowSignEditSeparateLines' or @name='mapAreaSetWaypoint' or @name='mapTrackingPopup' or @name='windowTwitch' or @name='windowTwitchInfoList' or @name='windowTwitchInfoDescription' or @name='windowTwitchInfoHowTo' or @name='windowSignGallery' or @name='windowSignInfo' or @name='windowSignInstance' or @name='windowSignEditor' or @name='windowMaterials' or @name='windowMaterialInfo' or @name='windowCreative2' or @name='windowShapeBlocks' or @name='windowShapeInfo' or @name='windowShapeMaterial' or @name='spawnMenu' or @name='gameEventMenu' or @name='poiTeleportMenu' or @name='exportPrefab' or @name='triggerProperties' or @name='prefabPropertiesEditor' or @name='startPointEditor' or @name='prefabeditorhelp']//sprite[@color='[mediumGrey]'][not(starts-with(@sprite,'ui_game_symbol')) and not(contains(@name,'icon')) and not(contains(@name,'Icon'))]" name="color">45,45,45,255</setattribute>
+<setattribute xpath="/windows/window[@name='windowLooting' or @name='craftingInfoPanel' or @name='itemInfoPanel' or @name='windowBackpack' or @name='windowBagStorage' or @name='windowQuestSharedList' or @name='windowTip' or @name='windowQuestOffer' or @name='windowQuestTurnInDescription' or @name='windowQuestTurnInRewards' or @name='windowTrader' or @name='serviceInfoPanel' or @name='windowPowerSourceStats' or @name='windowPowerTriggerOptions' or @name='windowPowerSourceSlots' or @name='windowPowerTrapSlots' or @name='windowPowerRangedTrapOptions' or @name='windowKeypadEdit' or @name='windowSignEditMultiline' or @name='windowSignEditSeparateLines' or @name='mapAreaSetWaypoint' or @name='mapTrackingPopup' or @name='windowTwitch' or @name='windowTwitchInfoList' or @name='windowTwitchInfoDescription' or @name='windowTwitchInfoHowTo' or @name='windowSignGallery' or @name='windowSignInfo' or @name='windowSignInstance' or @name='windowSignEditor' or @name='windowMaterials' or @name='windowMaterialInfo' or @name='windowCreative2' or @name='windowShapeBlocks' or @name='windowShapeInfo' or @name='windowShapeMaterial' or @name='spawnMenu' or @name='gameEventMenu' or @name='poiTeleportMenu' or @name='exportPrefab' or @name='triggerProperties' or @name='prefabPropertiesEditor' or @name='startPointEditor' or @name='prefabeditorhelp']//sprite[@color='[lightGrey]'][not(starts-with(@sprite,'ui_game_symbol')) and not(contains(@name,'icon')) and not(contains(@name,'Icon'))]" name="color">60,60,60,255</setattribute>
 </if>
+</conditional>
+<conditional>
+	<if cond="catui_large_backpack()">
+		<setattribute xpath="/windows/window[@name='itemInfoPanel']" name="panel">Right</setattribute>
+		<setattribute xpath="/windows/window[@name='emptyInfoPanel']" name="panel">Right</setattribute>
+		<setattribute xpath="/windows/window[@name='craftingInfoPanel']" name="panel">Right</setattribute>
+		<setattribute xpath="/windows/window[@name='buffInfoPanel']" name="panel">Right</setattribute>
+		<setattribute xpath="/windows/window[@name='ActiveBuffsWindow']" name="height">410</setattribute>
+		<setattribute xpath="/windows/window[@name='ActiveBuffsWindow']/rect[@name='content']/grid[@name='buffs']" name="rows">7</setattribute>
+		<setattribute xpath="/windows/window[@name='windowBackpack']" name="height">863</setattribute>
+		<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']" name="height">820</setattribute>
+		<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_grid_width">603</setattribute>
+		<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_grid_height">820</setattribute>
+		<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_force_auto">true</setattribute>
+		<setattribute xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']" name="catui_fit_mode">max</setattribute>
+		<setattribute xpath="/windows/window[@name='windowToolsForge']" name="width">456</setattribute>
+		<setattribute xpath="/windows/window[@name='windowToolsCampfire']" name="width">456</setattribute>
+		<setattribute xpath="/windows/window[@name='windowFuel']" name="width">456</setattribute>
+		<setattribute xpath="/windows/window[@name='windowFuel']" name="height">125</setattribute>
+		<setattribute xpath="/windows/window[@name='windowFuel']/rect/label[@style='header.timer']" name="pos">448,-23</setattribute>
+		<setattribute xpath="/windows/window[@name='windowFuel']/rect[@name='buttonContent']" name="pos">231,-46</setattribute>
+		<setattribute xpath="/windows/window[@name='windowFuel']/rect[@name='buttonContent']" name="width">231</setattribute>
+		<setattribute xpath="/windows/window[@name='windowFuel']/rect[@name='buttonContent']" name="height">79</setattribute>
+		<setattribute xpath="/windows/window[@name='windowFuel']/rect[@name='buttonContent']/rect" name="pos">3,-22</setattribute>
+		<setattribute xpath="/windows/window[@name='windowForgeInput']" name="width">456</setattribute>
+		<setattribute xpath="/windows/window[@name='windowForgeInput']" name="height">127</setattribute>
+		<setattribute xpath="/windows/window[@name='windowForgeInput']/sprite[@name='backgroundMain']" name="height">81</setattribute>
+		<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content']" name="height">81</setattribute>
+		<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content']/grid" name="rows">1</setattribute>
+		<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content']/grid" name="cols">2</setattribute>
+		<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content2']" name="pos">156,-49</setattribute>
+		<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content2']" name="width">294</setattribute>
+		<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content2']" name="height">75</setattribute>
+		<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content2']/grid" name="rows">3</setattribute>
+		<setattribute xpath="/windows/window[@name='windowForgeInput']/rect[@name='content2']/grid" name="cols">2</setattribute>
+		<setattribute xpath="/windows/window[@name='windowOutput']" name="width">456</setattribute>
+		<setattribute xpath="/windows/window[@name='windowOutput']" name="height">124</setattribute>
+		<setattribute xpath="/windows/window[@name='windowOutput']/rect[@name='content']" name="height">78</setattribute>
+		<setattribute xpath="/windows/window[@name='windowOutput']/rect[@name='content']/sprite[@name='backgroundMain']" name="height">81</setattribute>
+		<setattribute xpath="/windows/window[@name='windowOutput']/rect[@name='content']/grid[@name='inventory']" name="rows">1</setattribute>
+		<setattribute xpath="/windows/window[@name='windowOutput']/rect[@name='content']/grid[@name='inventory']" name="cols">6</setattribute>
+		<setattribute xpath="/windows/window[@name='windowOutput']/rect/rect/button[@name='btnMoveAll']" name="pos">431, -22</setattribute>
+		<insertBefore xpath="/windows/window[@name='windowToolsForge']/rect[1]">
+			<sprite name="catuiLargeBodyBackground" depth="0" pos="0,-46" width="456" height="75" sprite="menu_empty" type="sliced" fillcenter="true" color="[darkGrey]" globalopacitymod="0" />
+		</insertBefore>
+		<insertBefore xpath="/windows/window[@name='windowToolsCampfire']/rect[1]">
+			<sprite name="catuiLargeBodyBackground" depth="0" pos="0,-46" width="456" height="75" sprite="menu_empty" type="sliced" fillcenter="true" color="[darkGrey]" globalopacitymod="0" />
+		</insertBefore>
+		<insertBefore xpath="/windows/window[@name='windowFuel']/rect[1]">
+			<sprite name="catuiLargeBodyBackground" depth="0" pos="0,-46" width="456" height="79" sprite="menu_empty" type="sliced" fillcenter="true" color="[darkGrey]" globalopacitymod="0" />
+		</insertBefore>
+		<insertBefore xpath="/windows/window[@name='windowForgeInput']/rect[1]">
+			<sprite name="catuiLargeBodyBackground" depth="0" pos="0,-46" width="456" height="81" sprite="menu_empty" type="sliced" fillcenter="true" color="[darkGrey]" globalopacitymod="0" />
+		</insertBefore>
+		<insertBefore xpath="/windows/window[@name='windowOutput']/rect[1]">
+			<sprite name="catuiLargeBodyBackground" depth="0" pos="0,-46" width="456" height="78" sprite="menu_empty" type="sliced" fillcenter="true" color="[darkGrey]" globalopacitymod="0" />
+		</insertBefore>
+		<setattribute xpath="/windows/window[@name='windowBagStorage']/rect[@name='content']/scrollview/grid[@name='queue']" name="rows">32</setattribute>
+		<setattribute xpath="/windows/window[@name='windowBagStorage']/rect[@name='content']/scrollview/grid[@name='queue']" name="cols">10</setattribute>
+		
+	</if>
+</conditional>
+<conditional>
+	<if cond="catui_large_backpack() and catui_theme()">
+		<setattribute xpath="/windows/window//sprite[@name='catuiLargeBodyBackground']" name="color">0,0,0,150</setattribute>
+	</if>
 </conditional>
 </CATUI>

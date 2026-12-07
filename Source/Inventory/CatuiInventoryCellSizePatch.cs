@@ -10,20 +10,29 @@ using HarmonyLib;
 public static class CatuiInventoryCellSizePatch
 {
     private const string SettingName = "CATUI_InventoryCellSize";
+    private const string MinCellSettingName = "CATUI_AdaptiveMinCell";
+    private const int MinCellLowest = 30;
     private const int DefaultPhysicalSlots = 96;
     private static int GridWidth = 603;
     private static int GridHeight = 340;
     private static int MaxSlots;
     private static int MaxCell = 67;
+    private static int MinCell = 50;
+    private const int ScrollTargetCell = 58;
+    private const int VanillaColumns = 8;
+    private const string AddonModName = "MoreBackpackSlots_CATUI";
     private static int ViewHeight;
     private static bool ForceAuto;
     private static bool FitMax;
     private static bool loaded;
-    private static string mode = "AUTO";
+    private static string mode = "VANILLA";
     private static int lastObservedCapacity = -1;
+    private static int lastAttemptedCapacity = -1;
+    private static int pendingScrollReset;
     private static bool warnedGridMissing;
     private static int gridCell = -1;
     private static int gridColumns = -1;
+    private static float stretchCell;
 
     [HarmonyPrefix]
     [HarmonyPriority(Priority.First)]
@@ -31,6 +40,8 @@ public static class CatuiInventoryCellSizePatch
     {
         if (_node == null)
             return;
+        if (_node.Name.LocalName == "window")
+            CatuiWidthwiseLayout.Apply(_node);
         if (_node.Name.LocalName == "window" && (string)_node.Attribute("name") == "windowBackpack")
         {
             PrepareFixedScrollbar(_node);
@@ -54,31 +65,48 @@ public static class CatuiInventoryCellSizePatch
         if (!loaded)
             LoadSetting();
 
+        lastObservedCapacity = -1;
+        lastAttemptedCapacity = -1;
         ReadLayoutOverrides(_node);
 
         int cell;
         int columns;
         int capacity = GetCapacity();
-        bool isAuto = mode == "AUTO" || ForceAuto;
+        int expectedSlots = Math.Max(Math.Max(DefaultPhysicalSlots, MaxSlots), GetMaxBagSize());
+        bool isAuto = !IsFixedMode || ForceAuto;
         if (isAuto)
         {
             if (capacity < 1)
-                capacity = Math.Max(DefaultPhysicalSlots, MaxSlots);
-            ChooseLayout(capacity, out cell, out columns);
+                capacity = expectedSlots;
+            bool needsScroll;
+            ChooseAutoLayout(capacity, out cell, out columns, out needsScroll);
+            stretchCell = needsScroll ? StretchFor(GridWidth - FixedScrollbarWidth, columns, cell) : 0f;
         }
         else
         {
-            int target = mode == "56" ? 56 : 67;
-            columns = Math.Max(1, (int)Math.Round((double)GridWidth / target));
+            if (mode == "VANILLA")
+            {
+                columns = VanillaColumns;
+            }
+            else if (mode == "WIDTHWISE")
+            {
+                columns = CatuiWidthwiseLayout.Columns;
+            }
+            else
+            {
+                int target = mode == "56" ? 56 : 67;
+                columns = Math.Max(1, (int)Math.Round((double)GridWidth / target));
+            }
             cell = Math.Max(1, GridWidth / columns);
+            stretchCell = ForceAuto ? 0f : StretchFor(GridWidth, columns, cell);
         }
 
         string value = cell.ToString();
         _node.SetAttributeValue("cell_width", value);
         _node.SetAttributeValue("cell_height", value);
         _node.SetAttributeValue("cols", columns.ToString());
-        int controllerSlots = Math.Max(capacity, MaxSlots);
-        if (isAuto || MaxSlots > 0)
+        int controllerSlots = Math.Max(capacity, expectedSlots);
+        if (isAuto || MaxSlots > 0 || controllerSlots > DefaultPhysicalSlots)
             _node.SetAttributeValue("rows", ((controllerSlots + columns - 1) / columns).ToString());
         gridCell = cell;
         gridColumns = columns;
@@ -98,8 +126,7 @@ public static class CatuiInventoryCellSizePatch
         {
             if (!loaded)
                 LoadSetting();
-            if (mode != "56" && mode != "67")
-                return;
+            bool fixedMode = IsFixedMode;
 
             XElement grid = null;
             foreach (XElement element in window.Descendants("grid"))
@@ -110,7 +137,7 @@ public static class CatuiInventoryCellSizePatch
                     break;
                 }
             }
-            if (grid == null || grid.Attribute("catui_grid_width") != null || grid.Attribute("catui_force_auto") != null)
+            if (grid == null || ForceAuto || grid.Attribute("catui_grid_width") != null || grid.Attribute("catui_force_auto") != null)
                 return;
 
             XElement scrollbar = null;
@@ -122,17 +149,23 @@ public static class CatuiInventoryCellSizePatch
             if (scrollbar == null)
                 return;
 
-            int width = 603 - FixedScrollbarWidth;
-            grid.SetAttributeValue("catui_grid_width", width.ToString());
+            if (mode == "FIT")
+                return;
+            bool widthwise = mode == "WIDTHWISE";
+            int width = (widthwise ? CatuiWidthwiseLayout.WindowWidth : 603) - FixedScrollbarWidth;
+            if (fixedMode)
+                grid.SetAttributeValue("catui_grid_width", width.ToString());
+            if (widthwise)
+                grid.SetAttributeValue("catui_grid_height", CatuiWidthwiseLayout.ContentHeight.ToString());
             scrollbar.SetAttributeValue("pos", width + ",0");
             bool theme = CatuiUiStyle.ThemeEnabled;
             scrollbar.SetAttributeValue("thumb_color_hover", "[hoverColor]");
             scrollbar.SetAttributeValue("thumb_color_active", theme ? "160,160,160,230" : "[white]");
-            scrollbar.SetAttributeValue("thumb_color_inactive", theme ? "88,88,88,200" : "[darkGrey]");
+            scrollbar.SetAttributeValue("thumb_color_inactive", "[transparent]");
             scrollbar.SetAttributeValue("border_color_active", theme ? "0,0,0,0" : "[black]");
-            scrollbar.SetAttributeValue("border_color_inactive", theme ? "0,0,0,0" : "[black]");
+            scrollbar.SetAttributeValue("border_color_inactive", "[transparent]");
             scrollbar.SetAttributeValue("background_color_active", theme ? "0,0,0,171" : "[mediumGrey]");
-            scrollbar.SetAttributeValue("background_color_inactive", theme ? "0,0,0,171" : "[mediumGrey]");
+            scrollbar.SetAttributeValue("background_color_inactive", "[transparent]");
         }
         catch (Exception ex)
         {
@@ -221,12 +254,140 @@ public static class CatuiInventoryCellSizePatch
                 MaxCell = value;
             maxCell.Remove();
         }
+        XAttribute minCell = grid.Attribute("catui_min_cell");
+        if (minCell != null)
+        {
+            if (int.TryParse(minCell.Value, out value) && value > 0)
+                MinCell = value;
+            minCell.Remove();
+        }
         XAttribute slots = grid.Attribute("catui_max_slots");
         if (slots != null)
         {
             if (int.TryParse(slots.Value, out value) && value > 0)
                 MaxSlots = value;
             slots.Remove();
+        }
+    }
+
+    private static void ChooseAutoLayout(int capacity, out int cell, out int columns, out bool scroll)
+    {
+        scroll = false;
+        ChooseLayout(capacity, out cell, out columns);
+        if (FitMax || ForceAuto || mode == "FIT" || cell >= MinCell)
+            return;
+        int width = Math.Max(1, GridWidth - FixedScrollbarWidth);
+        int target = Math.Max(ScrollTargetCell, Math.Min(MaxCell, MinCell));
+        columns = Math.Max(1, (int)Math.Round((double)width / target));
+        cell = Math.Max(1, width / columns);
+        scroll = true;
+    }
+
+    private static float StretchFor(int width, int columns, int cell)
+    {
+        if (columns < 1 || cell < 1)
+            return 0f;
+        float value = (float)width / columns;
+        return value > cell ? value : 0f;
+    }
+
+    public static void ApplyStretch(XUiV_Grid view)
+    {
+        if (stretchCell <= 0f || view == null || view.CellWidth != gridCell || view.Columns != gridColumns)
+            return;
+        if (!string.Equals(view.ID, "inventory", StringComparison.OrdinalIgnoreCase))
+            return;
+        try
+        {
+            XUiController controller = view.Controller;
+            bool found = false;
+            for (int i = 0; i < 6 && controller != null; i++)
+            {
+                if (controller is XUiC_Backpack)
+                {
+                    found = true;
+                    break;
+                }
+                controller = controller.Parent;
+            }
+            if (!found)
+                return;
+            UIGrid uiGrid = view.grid;
+            if (uiGrid == null)
+                return;
+            if (Math.Abs(uiGrid.cellWidth - stretchCell) < 0.01f)
+                return;
+            uiGrid.cellWidth = stretchCell;
+            uiGrid.repositionNow = true;
+        }
+        catch (Exception ex)
+        {
+            stretchCell = 0f;
+            Log.Warning("[CATUI][Inventory] Slot spacing skipped: " + ex.Message);
+        }
+    }
+
+    private static bool IsFixedMode
+    {
+        get { return mode == "56" || mode == "67" || mode == "VANILLA" || mode == "WIDTHWISE"; }
+    }
+
+    public static bool WidthwiseLayoutActive
+    {
+        get
+        {
+            if (!loaded)
+                LoadSetting();
+            return mode == "WIDTHWISE";
+        }
+    }
+
+    private static int largeLayoutState = -1;
+
+    public static bool LargeLayoutActive
+    {
+        get
+        {
+            if (largeLayoutState < 0)
+            {
+                if (!loaded)
+                    LoadSetting();
+                bool active = mode == "LARGE";
+                if (active)
+                {
+                    try
+                    {
+                        active = !ModManager.ModLoaded(AddonModName);
+                    }
+                    catch
+                    {
+                        active = true;
+                    }
+                }
+                largeLayoutState = active ? 1 : 0;
+            }
+            return largeLayoutState == 1;
+        }
+    }
+
+    private static int GetMaxBagSize()
+    {
+        try
+        {
+            if (EntityClass.list == null)
+                return -1;
+            EntityClass entityClass;
+            if (!EntityClass.list.TryGetValue(EntityClass.FromString("playerMale"), out entityClass) || entityClass == null || entityClass.Properties == null)
+                return -1;
+            string raw;
+            if (!entityClass.Properties.Values.TryGetValue(EntityClass.PropMaxBagSize, out raw))
+                return -1;
+            int value;
+            return int.TryParse(raw, out value) && value > 0 && value <= 2000 ? value : -1;
+        }
+        catch
+        {
+            return -1;
         }
     }
 
@@ -292,14 +453,11 @@ public static class CatuiInventoryCellSizePatch
         {
             if (GameManager.Instance == null || GameManager.Instance.World == null)
                 return -1;
-            object player = GameManager.Instance.World.GetPrimaryPlayer();
-            if (player == null)
+            EntityPlayerLocal player = GameManager.Instance.World.GetPrimaryPlayer();
+            if (player == null || player.bag == null)
                 return -1;
-            object bag = ReadMember(player, "bag");
-            if (bag == null)
-                return -1;
-            Array slots = ReadMember(bag, "slots") as Array;
-            return slots == null ? -1 : slots.Length;
+            int count = player.bag.SlotCount;
+            return count > 0 ? count : -1;
         }
         catch
         {
@@ -317,20 +475,46 @@ public static class CatuiInventoryCellSizePatch
         int capacity = backpack.BackpackSlots;
         if (capacity < 1)
             return;
-        if (mode != "AUTO" && !ForceAuto)
+        if (IsFixedMode && !ForceAuto)
         {
+            lastObservedCapacity = capacity;
             if (gridColumns > 0 && gridCell > 0)
-                UpdateScrollbar(backpack, ((capacity + gridColumns - 1) / gridColumns) * gridCell <= VisibleHeight);
+            {
+                bool fits = ((capacity + gridColumns - 1) / gridColumns) * gridCell <= VisibleHeight;
+                float wanted = StretchFor(fits ? GridWidth + FixedScrollbarWidth : GridWidth, gridColumns, gridCell);
+                if (Math.Abs(wanted - stretchCell) > 0.01f)
+                {
+                    stretchCell = wanted;
+                    XUiV_Grid view = FindInventoryGrid(backpack);
+                    if (view != null)
+                    {
+                        if (stretchCell > 0f)
+                            ApplyStretch(view);
+                        else
+                        {
+                            UIGrid uiGrid = view.grid;
+                            if (uiGrid != null)
+                            {
+                                uiGrid.cellWidth = gridCell;
+                                uiGrid.repositionNow = true;
+                            }
+                        }
+                    }
+                }
+                UpdateScrollbar(backpack, fits);
+            }
             return;
         }
         if (capacity == lastObservedCapacity && gridCell > 0)
             return;
         int cell, columns;
-        ChooseLayout(capacity, out cell, out columns);
+        bool scroll;
+        ChooseAutoLayout(capacity, out cell, out columns, out scroll);
+        stretchCell = scroll ? StretchFor(GridWidth - FixedScrollbarWidth, columns, cell) : 0f;
         if (cell == gridCell && columns == gridColumns)
         {
             lastObservedCapacity = capacity;
-            UpdateScrollbar(backpack, ((capacity + columns - 1) / columns) * cell <= VisibleHeight);
+            UpdateScrollbar(backpack, !scroll && ((capacity + columns - 1) / columns) * cell <= VisibleHeight);
             return;
         }
 
@@ -354,7 +538,7 @@ public static class CatuiInventoryCellSizePatch
             if (previousCell < 1)
                 return;
 
-            Array stacks = ReadMember(backpack, "itemControllers") as Array;
+            XUiC_ItemStack[] stacks = backpack.itemControllers;
             if (stacks == null || stacks.Length == 0)
             {
                 Log.Warning("[CATUI][Inventory] AUTO: item controllers not ready.");
@@ -363,9 +547,8 @@ public static class CatuiInventoryCellSizePatch
 
             float factor = (float)cell / previousCell;
             var visited = new HashSet<XUiView>();
-            foreach (object element in stacks)
+            foreach (XUiC_ItemStack stack in stacks)
             {
-                XUiController stack = element as XUiController;
                 if (stack != null)
                     ResizeController(stack, factor, visited);
             }
@@ -375,20 +558,20 @@ public static class CatuiInventoryCellSizePatch
             view.CellWidth = cell;
             view.CellHeight = cell;
 
-            object uiGrid = ReadMember(view, "grid");
+            UIGrid uiGrid = view.grid;
             if (uiGrid != null)
             {
-                WriteMember(uiGrid, "maxPerLine", columns);
-                WriteMember(uiGrid, "cellWidth", (float)cell);
-                WriteMember(uiGrid, "cellHeight", (float)cell);
-                MethodInfo reposition = uiGrid.GetType().GetMethod("Reposition", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
-                if (reposition != null)
-                    reposition.Invoke(uiGrid, null);
+                uiGrid.maxPerLine = columns;
+                uiGrid.cellWidth = stretchCell > 0f ? stretchCell : cell;
+                uiGrid.cellHeight = cell;
+                uiGrid.Reposition();
             }
             gridCell = cell;
             gridColumns = columns;
             lastObservedCapacity = capacity;
-            UpdateScrollbar(backpack, view.Rows * cell <= VisibleHeight);
+            ResetScrollView(view);
+            pendingScrollReset = 3;
+            UpdateScrollbar(backpack, !scroll && ((capacity + columns - 1) / columns) * cell <= VisibleHeight);
         }
         catch (Exception ex)
         {
@@ -396,24 +579,44 @@ public static class CatuiInventoryCellSizePatch
         }
     }
 
+    public static void CheckCapacity(XUiC_Backpack backpack)
+    {
+        if (backpack == null)
+            return;
+        if (pendingScrollReset > 0 && --pendingScrollReset == 0)
+            ResetScrollView(FindInventoryGrid(backpack));
+        int capacity = backpack.BackpackSlots;
+        if (capacity == lastObservedCapacity || capacity == lastAttemptedCapacity)
+            return;
+        lastAttemptedCapacity = capacity;
+        ObserveCapacity(backpack);
+    }
+
+    private static XUiC_Backpack cachedBackpack;
+    private static XUiV_Grid cachedGrid;
+    private static XUiV_ScrollBar cachedBar;
+
     private static XUiV_Grid FindInventoryGrid(XUiC_Backpack backpack)
     {
+        if (backpack == null)
+            return null;
+        if (ReferenceEquals(backpack, cachedBackpack) && cachedGrid != null)
+            return cachedGrid;
         var checkedControllers = new HashSet<XUiController>();
         XUiController root = backpack;
         for (int i = 0; i < 12 && root != null; i++)
         {
             XUiV_Grid direct = FindGridRecursive(root, checkedControllers);
             if (direct != null)
+            {
+                if (!ReferenceEquals(backpack, cachedBackpack))
+                    cachedBar = null;
+                cachedBackpack = backpack;
+                cachedGrid = direct;
                 return direct;
-            root = ReadMember(root, "Parent") as XUiController;
-
+            }
+            root = root.Parent;
         }
-
-        object scroll = ReadMember(backpack, "scrollView");
-        XUiV_Grid fromScroll = FindGridInViewTree(scroll, new HashSet<object>(), 0);
-        if (fromScroll != null)
-            return fromScroll;
-
         return null;
     }
 
@@ -437,48 +640,12 @@ public static class CatuiInventoryCellSizePatch
         return null;
     }
 
-    private static XUiV_Grid FindGridInViewTree(object source, HashSet<object> visited, int depth)
-    {
-        if (source == null || depth > 8 || !visited.Add(source))
-            return null;
-        XUiV_Grid grid = source as XUiV_Grid;
-        if (grid != null && string.Equals(grid.ID, "inventory", StringComparison.OrdinalIgnoreCase))
-            return grid;
-
-        string[] names = { "Children", "children", "Views", "views", "Content", "content", "ViewComponent", "viewComponent" };
-        foreach (string name in names)
-        {
-            object value;
-            try { value = ReadMember(source, name); }
-            catch { continue; }
-            if (value == null || ReferenceEquals(value, source))
-                continue;
-            IEnumerable items = value as IEnumerable;
-            if (items != null && !(value is string))
-            {
-                foreach (object item in items)
-                {
-                    XUiV_Grid result = FindGridInViewTree(item, visited, depth + 1);
-                    if (result != null)
-                        return result;
-                }
-            }
-            else
-            {
-                XUiV_Grid result = FindGridInViewTree(value, visited, depth + 1);
-                if (result != null)
-                    return result;
-            }
-        }
-        return null;
-    }
-
     private static string DescribeController(XUiController controller)
     {
         if (controller == null)
             return "null";
         XUiView view = controller.ViewComponent;
-        object parent = ReadMember(controller, "Parent") ?? ReadMember(controller, "parent");
+        XUiController parent = controller.Parent;
         return controller.GetType().Name + ", view=" + (view == null ? "null" : view.GetType().Name + ":" + view.ID) +
             ", children=" + (controller.Children == null ? -1 : controller.Children.Count) +
             ", parent=" + (parent == null ? "null" : parent.GetType().Name);
@@ -489,22 +656,86 @@ public static class CatuiInventoryCellSizePatch
         get { return ViewHeight > 0 ? ViewHeight : GridHeight; }
     }
 
+    private static bool scrollbarLogged;
+
+    private static void ResetScrollView(XUiV_Grid view)
+    {
+        if (view == null)
+            return;
+        try
+        {
+            XUiController controller = view.Controller;
+            for (int i = 0; i < 4 && controller != null; i++)
+            {
+                XUiV_ScrollView scroll = controller.ViewComponent as XUiV_ScrollView;
+                if (scroll != null)
+                {
+                    scroll.ResetPosition();
+                    return;
+                }
+                controller = controller.Parent;
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Warning("[CATUI][Inventory] Scroll reset skipped: " + ex.Message);
+        }
+    }
+
     private static void UpdateScrollbar(XUiC_Backpack backpack, bool fits)
     {
         try
         {
-            object scrollView = ReadMember(backpack, "scrollView");
-            if (scrollView == null)
+            XUiV_ScrollBar bar;
+            if (ReferenceEquals(backpack, cachedBackpack) && cachedBar != null)
+                bar = cachedBar;
+            else
+            {
+                bar = FindScrollbar(backpack, 0);
+                if (bar != null)
+                {
+                    if (!ReferenceEquals(backpack, cachedBackpack))
+                        cachedGrid = null;
+                    cachedBackpack = backpack;
+                    cachedBar = bar;
+                }
+            }
+            if (!scrollbarLogged)
+            {
+                scrollbarLogged = true;
+                Log.Out("[CATUI][Inventory] Scrollbar " + (bar == null ? "not found" : "found") + ", mode=" + mode + ", fits=" + fits);
+            }
+            if (bar == null)
                 return;
-            object scrollBar = ReadMember(scrollView, "scrollBar");
-            UnityEngine.Component component = scrollBar as UnityEngine.Component;
-            if (component != null)
-                component.gameObject.SetActive(!fits);
+            UnityEngine.Color32 clear = new UnityEngine.Color32(0, 0, 0, 0);
+            bar.ThumbColorInactive = clear;
+            bar.BorderColorInactive = clear;
+            bar.BackgroundColorInactive = clear;
+            if (bar.IsVisible == fits)
+                bar.IsVisible = !fits;
         }
         catch (Exception ex)
         {
-            Log.Warning("[CATUI][Inventory] AUTO: scrollbar control skipped: " + ex.Message);
+            Log.Warning("[CATUI][Inventory] Scrollbar control skipped: " + ex.Message);
         }
+    }
+
+    private static XUiV_ScrollBar FindScrollbar(XUiController controller, int depth)
+    {
+        if (controller == null || depth > 8)
+            return null;
+        XUiV_ScrollBar bar = controller.ViewComponent as XUiV_ScrollBar;
+        if (bar != null)
+            return bar;
+        if (controller.Children == null)
+            return null;
+        foreach (XUiController child in controller.Children)
+        {
+            bar = FindScrollbar(child, depth + 1);
+            if (bar != null)
+                return bar;
+        }
+        return null;
     }
 
     private static void ResizeController(XUiController controller, float factor, HashSet<XUiView> visited)
@@ -512,72 +743,26 @@ public static class CatuiInventoryCellSizePatch
         XUiView view = controller.ViewComponent;
         if (view != null && visited.Add(view))
         {
-            ResizeVectorProperty(view, "Size", factor);
-            ResizeVectorProperty(view, "Position", factor);
+            view.Size = Scale(view.Size, factor);
+            view.Position = Scale(view.Position, factor);
         }
         foreach (XUiController child in controller.Children)
             ResizeController(child, factor, visited);
     }
 
-    private static void ResizeVectorProperty(object view, string propertyName, float factor)
+    private static Vector2i Scale(Vector2i value, float factor)
     {
-        PropertyInfo property = view.GetType().GetProperty(propertyName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
-        if (property == null || !property.CanRead || !property.CanWrite)
-            return;
-        object vector = property.GetValue(view, null);
-        if (vector == null)
-            return;
-        object xObj = ReadMember(vector, "x");
-        object yObj = ReadMember(vector, "y");
-        if (xObj == null || yObj == null)
-            return;
-        int x = (int)Math.Round(Convert.ToSingle(xObj) * factor);
-        int y = (int)Math.Round(Convert.ToSingle(yObj) * factor);
-        object replacement = Activator.CreateInstance(property.PropertyType, x, y);
-        property.SetValue(view, replacement, null);
-    }
-
-    private static bool WriteMember(object source, string name, object value)
-    {
-        for (Type t = source.GetType(); t != null; t = t.BaseType)
-        {
-            FieldInfo field = t.GetField(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
-            if (field != null)
-            {
-                field.SetValue(source, value);
-                return true;
-            }
-            PropertyInfo property = t.GetProperty(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
-            if (property != null && property.CanWrite)
-            {
-                property.SetValue(source, value, null);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static object ReadMember(object source, string name)
-    {
-        for (Type t = source.GetType(); t != null; t = t.BaseType)
-        {
-            FieldInfo field = t.GetField(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
-            if (field != null)
-                return field.GetValue(source);
-            PropertyInfo property = t.GetProperty(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
-            if (property != null && property.GetIndexParameters().Length == 0)
-                return property.GetValue(source, null);
-        }
-        return null;
+        return new Vector2i((int)Math.Round(value.x * factor), (int)Math.Round(value.y * factor));
     }
 
     private static void LoadSetting()
     {
         loaded = true;
         string selected = null;
+        string minCell = null;
         try
         {
-            string path = Path.Combine(GameIO.GetUserGameDataDir(), "Gears", "ModSettings.xml");
+            string path = CatuiSettings.GearsSavedSettingsFilePath;
             if (File.Exists(path))
             {
                 XElement root = XDocument.Load(path).Root;
@@ -588,7 +773,8 @@ public static class CatuiInventoryCellSizePatch
                         string name = (string)mod.Attribute("name");
                         if (name == null || !name.StartsWith("CATUI", StringComparison.OrdinalIgnoreCase))
                             continue;
-                        selected = ReadSetting(mod);
+                        selected = ReadSetting(mod, SettingName);
+                        minCell = ReadSetting(mod, MinCellSettingName);
                         if (selected != null)
                             break;
                     }
@@ -609,7 +795,11 @@ public static class CatuiInventoryCellSizePatch
                     XElement root = XDocument.Load(path).Root;
                     XElement global = root == null ? null : root.Element("Global");
                     if (global != null)
-                        selected = ReadSetting(global);
+                    {
+                        selected = ReadSetting(global, SettingName);
+                        if (minCell == null)
+                            minCell = ReadSetting(global, MinCellSettingName);
+                    }
                 }
             }
             catch (Exception ex)
@@ -617,16 +807,19 @@ public static class CatuiInventoryCellSizePatch
                 Log.Warning("[CATUI][Inventory] Default setting failed: " + ex.Message);
             }
         }
-        selected = selected == null ? "AUTO" : selected.Trim().ToUpperInvariant();
-        mode = selected == "56" || selected == "67" ? selected : "AUTO";
+        selected = selected == null ? "VANILLA" : selected.Trim().ToUpperInvariant();
+        mode = selected == "56" || selected == "67" || selected == "AUTO" || selected == "FIT" || selected == "LARGE" || selected == "WIDTHWISE" ? selected : "VANILLA";
+        int parsed;
+        if (minCell != null && int.TryParse(minCell.Trim(), out parsed))
+            MinCell = Math.Max(MinCellLowest, Math.Min(67, parsed));
     }
 
-    private static string ReadSetting(XElement root)
+    private static string ReadSetting(XElement root, string name)
     {
         foreach (XElement tab in root.Elements("Tab"))
             foreach (XElement category in tab.Elements("Category"))
                 foreach (XElement setting in category.Elements())
-                    if ((string)setting.Attribute("name") == SettingName)
+                    if ((string)setting.Attribute("name") == name)
                         return (string)setting.Attribute("value") ?? (string)setting.Attribute("defaultValue");
         return null;
     }
@@ -649,5 +842,25 @@ public static class CatuiInventoryAutoRefreshObserver
     public static void OnRefreshPostfix(XUiC_Backpack __instance)
     {
         CatuiInventoryCellSizePatch.ObserveCapacity(__instance);
+    }
+}
+
+[HarmonyPatch(typeof(XUiC_Backpack), "Update")]
+public static class CatuiInventoryAutoUpdateObserver
+{
+    [HarmonyPostfix]
+    public static void OnUpdatePostfix(XUiC_Backpack __instance)
+    {
+        CatuiInventoryCellSizePatch.CheckCapacity(__instance);
+    }
+}
+
+[HarmonyPatch(typeof(XUiV_Grid), "updateData")]
+public static class CatuiInventoryGridStretchPatch
+{
+    [HarmonyPostfix]
+    public static void Postfix(XUiV_Grid __instance)
+    {
+        CatuiInventoryCellSizePatch.ApplyStretch(__instance);
     }
 }
